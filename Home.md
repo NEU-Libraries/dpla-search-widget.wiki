@@ -36,7 +36,8 @@ _Note how that last query gets Lucene to consider a couple of independent OR cla
 _You can try these and verify that they are recalling more records:_
 
 * A DPLA site search:  `https://dp.la/search?utf8=%E2%9C%93&q=boston+school+OR+schools+integration+OR+desegregation`
-* An API query:  `curl 'https://api.dp.la/v2/items?q=boston%20school%20OR%20schools%20integration%20OR%20desegregation&api_key=YOUR API KEY'`
+* An API query:  
+`curl 'https://api.dp.la/v2/items?q=boston%20school%20OR%20schools%20integration%20OR%20desegregation&api_key=YOUR API KEY'`
 
 _However, after you dig in to the facets, you'll find lots of false positives, like a record for a school on Boston Road in the Bronx, NY. What you really need is to limit the query on particular DPLA fields like sourceResource.spatial and maybe title ... maybe description or subject. The only problem there is the quality of the metadata that we get from our providers. You'll get more accurate results, for example, filtering on Boston as a place (sourceResource.spatial) but you'll miss records where the provider provided missing or inaccurate spatial data.  As Dan Cohen mentioned, the "subject" data that we receive can be quite bad (though it's not our indexing that's goofy, it's the incoming data).  Anyway, the queries you've been doing are blanket searches on all of our fields, favoring title and description._
 
