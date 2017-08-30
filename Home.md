@@ -43,8 +43,7 @@ _However, after you dig in to the facets, you'll find lots of false positives, l
 
 Here's an API query that tries to be more strict about the geographic location and subject:
 
-curl -X GET \
-  'https://api.dp.la/v2/items?api_key=YOUR API KEY&q=integration%20OR%20desegregation&sourceResource.spatial=boston&sourceResource.subject=school%20OR%20schools&fields=id%2CsourceResource.title%2CsourceResource.description&page_size=50'
+`curl -X GET https://api.dp.la/v2/items?api_key=YOUR APIKEY&q=integration%20OR%20desegregation&sourceResource.spatial=boston&sourceResource.subject=school%20OR%20schools&fields=id%2CsourceResource.title%2CsourceResource.description&page_size=50'
 
 I think that you may want to experiment a little to get the best balance between precision and recall.
 
